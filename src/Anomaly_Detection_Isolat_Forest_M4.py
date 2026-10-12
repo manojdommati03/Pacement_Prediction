@@ -30,10 +30,10 @@ warnings.filterwarnings("ignore")
 # ============================================================
 
 
-INPUT_FILE = r"C:/Users/navya/OneDrive/Desktop/Machine L/Placement_prediction\dataset\final_preprocess_M2.csv"
+INPUT_FILE = r"C:/Users/navya/OneDrive/Desktop/Machine L/Placement_prediction/dataset/final_preprocess_M2.csv"
 
 
-OUTPUT_FOLDER = r"C:/Users/navya/OneDrive/Desktop/Machine L/Placement_prediction\outputs\Anomoly_Detec_Isolation_Forest_M4_outputs"
+OUTPUT_FOLDER = r"C:/Users/navya/OneDrive/Desktop/Machine L/Placement_prediction/outputs/Anomoly_Detec_Isolation_Forest_M4_outputs"
 
 
 # Create one output folder
