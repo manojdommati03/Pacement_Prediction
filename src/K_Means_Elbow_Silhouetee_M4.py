@@ -55,8 +55,7 @@ warnings.filterwarnings("ignore")
 
 
 INPUT_FILE = (
-   r"C:/Users/navya/OneDrive/Desktop/Machine L/Placement_prediction/dataset"
-   r"\final_preprocess_M2.csv"
+   r"C:/Users/navya/OneDrive/Desktop/Machine L/Placement_prediction/dataset/final_preprocess_M2.csv"
 )
 
 
@@ -68,8 +67,7 @@ INPUT_FILE = (
 
 
 OUTPUT_FOLDER = (
-   r"C:/Users/navya/OneDrive/Desktop/Machine L/Placement_prediction/outputs"
-   r"\K_Means_K++Means_Elbow_Silhoute_M4_Outputs"
+   r"C:/Users/navya/OneDrive/Desktop/Machine L/Placement_prediction/outputs/K_Means_K++Means_Elbow_Silhoute_M4_Outputs"
 )
 
 
