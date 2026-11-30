@@ -1,49 +1,112 @@
 {% extends "base.html" %}
 
-
-{% block title %}Visualization{% endblock %}
-
+{% block title %}Algorithm Visualizations & Metric Tables{% endblock %}
 
 {% block content %}
-
-
 <div class="page">
 
+    <!-- Header Banner -->
+    <div class="page-title-banner">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+                <h1>📈 Machine Learning Visualizations &amp; Metric Tables</h1>
+                <p class="subtitle">Complete visual outputs and quantitative evaluation matrices labeled by machine learning algorithm.</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="file-pill" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd; font-weight: 700;">📊 {{ total_graphs }} Visual Graphs</span>
+                <span class="file-pill" style="background: #f0fdf4; color: #15803d; border-color: #bbf7d0; font-weight: 700;">📋 {{ total_tables }} Data Tables</span>
+                <span class="file-pill" style="font-weight: 600;">{{ algorithms | length }} Algorithms</span>
+            </div>
+        </div>
+    </div>
 
-   <h1>Data Visualization</h1>
+    <!-- Algorithm Jump Navigation Bar -->
+    <div class="workflow-card" style="text-align: left; padding: 16px 20px;">
+        <h2 style="font-size: 14px; margin-bottom: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Select Algorithm</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button onclick="filterAlgo('all')" class="flow-step algo-btn" style="cursor: pointer; background: #12355b; color: white;">All Algorithms ({{ algorithms | length }})</button>
+            {% for algo in algorithms %}
+            <button onclick="filterAlgo('{{ algo.id }}')" class="flow-step algo-btn" style="cursor: pointer;">{{ algo.name }}</button>
+            {% endfor %}
+        </div>
+    </div>
 
+    <!-- Algorithms Container (Only Graphs and Tables) -->
+    <div class="algorithms-container">
+        {% for algo in algorithms %}
+        <div class="model-section algo-card" id="{{ algo.id }}" data-algo="{{ algo.id }}" style="margin-bottom: 30px;">
 
-   <div class="cards">
+            <!-- Algorithm Header -->
+            <div class="step-card-header">
+                <div class="step-title-wrap">
+                    <span class="tag" style="font-size: 13px; padding: 4px 10px;">{{ algo.tag }}</span>
+                    <h2>{{ algo.name }}</h2>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    {% if algo.images %}
+                    <span class="file-pill" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">📈 {{ algo.images | length }} Graphs</span>
+                    {% endif %}
+                    {% if algo.tables %}
+                    <span class="file-pill" style="background: #f0fdf4; color: #15803d; border-color: #bbf7d0;">📋 {{ algo.tables | length }} Tables</span>
+                    {% endif %}
+                </div>
+            </div>
 
+            <!-- Algorithm Tables -->
+            {% if algo.tables %}
+            <div class="algo-tables-section" style="margin-top: 15px;">
+                {% for tbl in algo.tables %}
+                <div class="metric-block" style="margin-bottom: 20px;">
+                    <h3 style="font-size: 15px; color: #12355b; margin-bottom: 8px;">📋 Table: {{ tbl.title }}</h3>
+                    <div class="table-wrap">
+                        {{ tbl.html | safe }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
 
-       <div class="card">
-           <h3>Placement Distribution</h3>
-           <p>Placed vs Not Placed visualization.</p>
-       </div>
+            <!-- Algorithm Graphs -->
+            {% if algo.images %}
+            <div class="algo-graphs-section" style="margin-top: 20px;">
+                <h3 style="font-size: 15px; color: #12355b; margin-bottom: 12px;">📊 Graphs &amp; Visual Charts</h3>
+                <div class="image-grid">
+                    {% for img in algo.images %}
+                    <div class="image-card">
+                        <img src="/output/{{ img.path }}" alt="{{ img.name }}" loading="lazy">
+                        <p>{{ img.name }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
 
-
-       <div class="card">
-           <h3>CGPA Analysis</h3>
-           <p>CGPA and placement relationship.</p>
-       </div>
-
-
-       <div class="card">
-           <h3>Department Analysis</h3>
-           <p>Department-wise placement analysis.</p>
-       </div>
-
-
-       <div class="card">
-           <h3>Correlation Matrix</h3>
-           <p>Relationship between numerical features.</p>
-       </div>
-
-
-   </div>
-
+        </div>
+        {% endfor %}
+    </div>
 
 </div>
 
+<!-- Filter JavaScript -->
+<script>
+function filterAlgo(algoId) {
+    const cards = document.querySelectorAll('.algo-card');
+    const buttons = document.querySelectorAll('.algo-btn');
 
+    buttons.forEach(btn => {
+        btn.style.background = '#f8fafc';
+        btn.style.color = '#334155';
+    });
+    event.target.style.background = '#12355b';
+    event.target.style.color = 'white';
+
+    cards.forEach(card => {
+        if (algoId === 'all' || card.getAttribute('data-algo') === algoId) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+</script>
 {% endblock %}

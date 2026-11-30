@@ -1,53 +1,123 @@
 {% extends "base.html" %}
 
-
-{% block title %}Reports{% endblock %}
-
+{% block title %}Model Evaluation Reports • PlacementPredict AI{% endblock %}
 
 {% block content %}
-
-
 <div class="page">
 
+    <!-- Page Header -->
+    <div class="page-title-banner">
+        <span class="section-tag">Validation &amp; Diagnostics</span>
+        <h1>📋 Machine Learning Evaluation Reports</h1>
+        <p class="subtitle">Comprehensive performance scorecards, confusion matrices, precision-recall classification reports, and game-theoretic feature importance rankings.</p>
+    </div>
 
-   <h1>Placement Reports</h1>
+    <!-- Jump Anchor Chips -->
+    <div class="quick-fill-bar" style="margin-bottom: 25px;">
+        <span><strong>Jump to Section:</strong></span>
+        {% if cm_images %}<a href="#confusion-matrices" class="btn-sm" style="text-decoration:none;">🎯 Confusion Matrices</a>{% endif %}
+        {% if reports %}<a href="#classification-reports" class="btn-sm" style="text-decoration:none;">📄 Classification Reports</a>{% endif %}
+        {% if feature_tables %}<a href="#fi-tables" class="btn-sm" style="text-decoration:none;">📊 Feature Importance Tables</a>{% endif %}
+        {% if fi_images %}<a href="#fi-charts" class="btn-sm" style="text-decoration:none;">📈 Feature Importance Charts</a>{% endif %}
+    </div>
 
+    <!-- Section 1: Confusion Matrices -->
+    {% if cm_images %}
+    <div id="confusion-matrices" class="step-card">
+        <div class="step-card-header">
+            <div class="step-title-wrap">
+                <span class="step-number" style="background: #eff6ff; color: #2563eb;">1</span>
+                <div>
+                    <h2>Confusion Matrices</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Visual evaluation of True Positives, True Negatives, Type I (False Positive) and Type II (False Negative) errors.</p>
+                </div>
+            </div>
+            <span class="step-badge" style="background: #eff6ff; color: #2563eb;">{{ cm_images | length }} Matrices</span>
+        </div>
 
-   <div class="cards">
+        <div class="image-grid">
+            {% for img in cm_images %}
+            <div class="image-card">
+                <img src="/output/{{ img.path }}" alt="{{ img.name }}" loading="lazy">
+                <p><strong>{{ img.model }}</strong> &bull; {{ img.name }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
 
+    <!-- Section 2: Classification Reports -->
+    {% if reports %}
+    <div id="classification-reports" class="step-card">
+        <div class="step-card-header">
+            <div class="step-title-wrap">
+                <span class="step-number" style="background: #ecfdf5; color: #059669;">2</span>
+                <div>
+                    <h2>Detailed Classification Reports</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Per-class Precision, Recall, F1-Score, and Support counts calculated on held-out test splits.</p>
+                </div>
+            </div>
+            <span class="step-badge" style="background: #ecfdf5; color: #059669;">{{ reports | length }} Diagnostic Reports</span>
+        </div>
 
-       <div class="card">
-           <h3>Student Report</h3>
-           <p>View student placement information.</p>
-           <button>Generate Report</button>
-       </div>
+        {% for rpt in reports %}
+        <div class="report-box">
+            <h3><span>📄</span> {{ rpt.title }}</h3>
+            <pre>{{ rpt.content }}</pre>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 
+    <!-- Section 3: Feature Importance Tables -->
+    {% if feature_tables %}
+    <div id="fi-tables" class="step-card">
+        <div class="step-card-header">
+            <div class="step-title-wrap">
+                <span class="step-number" style="background: #fdf4ff; color: #c026d3;">3</span>
+                <div>
+                    <h2>Feature Importance Weight Tables</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Normalized Gini importance and feature weight contributions across tree ensembles.</p>
+                </div>
+            </div>
+            <span class="step-badge" style="background: #fdf4ff; color: #c026d3;">{{ feature_tables | length }} Ranked Tables</span>
+        </div>
 
-       <div class="card">
-           <h3>Prediction Report</h3>
-           <p>View placement prediction results.</p>
-           <button>Generate Report</button>
-       </div>
+        {% for tbl in feature_tables %}
+        <div style="margin-bottom: 24px;">
+            <h4 style="font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 10px;">{{ tbl.title }}</h4>
+            <div class="table-wrap">
+                {{ tbl.html | safe }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 
+    <!-- Section 4: Feature Importance Charts -->
+    {% if fi_images %}
+    <div id="fi-charts" class="step-card">
+        <div class="step-card-header">
+            <div class="step-title-wrap">
+                <span class="step-number" style="background: #fffbeb; color: #d97706;">4</span>
+                <div>
+                    <h2>Feature Importance Visual Charts</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Horizontal bar plots ranking top predictors for campus placement success.</p>
+                </div>
+            </div>
+            <span class="step-badge" style="background: #fffbeb; color: #d97706;">{{ fi_images | length }} Visual Charts</span>
+        </div>
 
-       <div class="card">
-           <h3>Model Report</h3>
-           <p>View machine learning model performance.</p>
-           <button>Generate Report</button>
-       </div>
-
-
-       <div class="card">
-           <h3>Dataset Report</h3>
-           <p>View dataset and preprocessing information.</p>
-           <button>Generate Report</button>
-       </div>
-
-
-   </div>
-
+        <div class="image-grid">
+            {% for img in fi_images %}
+            <div class="image-card">
+                <img src="/output/{{ img.path }}" alt="{{ img.name }}" loading="lazy">
+                <p><strong>{{ img.model }}</strong> &bull; {{ img.name }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
 
 </div>
-
-
-{% endblock %}
+{% endblock %}\n

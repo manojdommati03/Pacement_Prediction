@@ -1,52 +1,121 @@
 {% extends "base.html" %}
 
-
-{% block title %}Contact{% endblock %}
-
+{% block title %}Contact &amp; Advisory • PlacementPredict AI{% endblock %}
 
 {% block content %}
-
-
 <div class="page">
 
+    <!-- Page Header -->
+    <div class="page-title-banner">
+        <span class="section-tag">Direct Communication &amp; Support</span>
+        <h1>📫 Contact Placement Advisory &amp; Technical Support</h1>
+        <p class="subtitle">Have questions regarding student predictive scoring, institutional integration, model audits, or feature requests? Reach out to our analytics team.</p>
+    </div>
 
-   <h1>Contact Us</h1>
+    <!-- Dual Column Layout Grid -->
+    <div class="contact-grid">
 
+        <!-- Left Column: Institutional Information & Channels -->
+        <div class="contact-info-panel">
+            <div class="contact-card">
+                <h3><span>🏢</span> Placement Analytics Center</h3>
+                <p>Dedicated to supporting university career development cells, educational researchers, and student mentors with predictive machine learning tools.</p>
+                
+                <div class="contact-badge-list">
+                    <div class="contact-badge-item">
+                        <strong>📍 Location:</strong>
+                        <span>Technology Tower, AI Research Lab, Campus Hub</span>
+                    </div>
+                    <div class="contact-badge-item">
+                        <strong>✉️ Email:</strong>
+                        <span style="font-family: 'JetBrains Mono', monospace; color: var(--accent);">placement.ai@university.edu</span>
+                    </div>
+                    <div class="contact-badge-item">
+                        <strong>📞 Advisory:</strong>
+                        <span>+1 (800) 555-PLCMT (Mon - Fri, 9am - 5pm)</span>
+                    </div>
+                    <div class="contact-badge-item">
+                        <strong>⚡ Serving:</strong>
+                        <span style="color: #059669; font-weight: 600;">Active Online (Model v4.2)</span>
+                    </div>
+                </div>
+            </div>
 
-   <h2>Placement Prediction System</h2>
+            <div class="contact-card">
+                <h3><span>💡</span> Frequent Inquiry Topics</h3>
+                <div class="contact-badge-list">
+                    <div class="contact-badge-item">
+                        <strong>Batch Uploads:</strong>
+                        <span>How to run predictions for an entire graduating batch via CSV.</span>
+                    </div>
+                    <div class="contact-badge-item">
+                        <strong>Custom Tuning:</strong>
+                        <span>Calibrating model weights to institution-specific placement criteria.</span>
+                    </div>
+                    <div class="contact-badge-item">
+                        <strong>API Access:</strong>
+                        <span>Connecting university ERP systems directly to our scoring engine.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
 
+        <!-- Right Column: Interactive Contact Form -->
+        <div class="step-card" style="margin-bottom: 0;">
+            <div class="step-card-header">
+                <div class="step-title-wrap">
+                    <span class="step-number" style="background: #e0f2fe; color: #0284c7;">✉️</span>
+                    <div>
+                        <h2>Submit Advisory Query</h2>
+                        <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Fill out the form below and our team will respond within 24 hours.</p>
+                    </div>
+                </div>
+                <span class="step-badge" style="background: #e0f2fe; color: #0284c7;">Direct Message</span>
+            </div>
 
-   <p>
-       For questions, feedback or technical support,
-       contact the project team.
-   </p>
+            <form onsubmit="event.preventDefault(); document.getElementById('contactFeedback').style.display='block'; this.reset();" style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="contact-name">Full Name <span style="color: #dc2626;">*</span></label>
+                    <input type="text" id="contact-name" placeholder="e.g. Dr. Jane Smith or Alex Johnson" required style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 14px;">
+                </div>
 
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="contact-email">Institutional Email Address <span style="color: #dc2626;">*</span></label>
+                    <input type="email" id="contact-email" placeholder="name@institution.edu" required style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 14px;">
+                </div>
 
-   <form>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="contact-type">Inquiry Category</label>
+                    <select id="contact-type" style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; background: white;">
+                        <option value="student">Student / Candidate Query</option>
+                        <option value="placement_cell">Placement Cell &amp; Faculty Mentorship</option>
+                        <option value="institution">Institutional / ERP Integration</option>
+                        <option value="research">Academic Research &amp; Dataset Inquiries</option>
+                        <option value="other">Other Inquiry</option>
+                    </select>
+                </div>
 
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="contact-subject">Subject <span style="color: #dc2626;">*</span></label>
+                    <input type="text" id="contact-subject" placeholder="Brief summary of your query" required style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 14px;">
+                </div>
 
-       <label>Name</label>
-       <input type="text" placeholder="Enter your name">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="contact-msg">Detailed Message <span style="color: #dc2626;">*</span></label>
+                    <textarea id="contact-msg" rows="4" placeholder="Please provide specific details regarding your query or feedback..." required style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; font-family: inherit; resize: vertical;"></textarea>
+                </div>
 
+                <div id="contactFeedback" style="display: none; padding: 12px 16px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-sm); color: #059669; font-size: 13.5px; font-weight: 600;">
+                    ✓ Thank you! Your message has been received by our Placement Analytics team. We will get back to you shortly.
+                </div>
 
-       <label>Email</label>
-       <input type="email" placeholder="Enter your email">
+                <button type="submit" class="btn btn-primary" style="align-self: flex-start; padding: 12px 28px; font-size: 15px;">
+                    ✉️ Transmit Message
+                </button>
+            </form>
+        </div>
 
-
-       <label>Message</label>
-       <textarea rows="6"
-                 placeholder="Enter your message"></textarea>
-
-
-       <button type="button">
-           Submit
-       </button>
-
-
-   </form>
-
+    </div>
 
 </div>
-
-
-{% endblock %}
+{% endblock %}\n

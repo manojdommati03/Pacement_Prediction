@@ -1,57 +1,146 @@
 {% extends "base.html" %}
 
-
-{% block title %}Dataset{% endblock %}
-
+{% block title %}Dataset Explorer • PlacementPredict AI{% endblock %}
 
 {% block content %}
-
-
 <div class="page">
 
+    <!-- Page Header -->
+    <div class="page-title-banner">
+        <span class="section-tag">Data Architecture &amp; Census</span>
+        <h1>📂 Campus Placement Dataset Explorer</h1>
+        <p class="subtitle">Detailed inspection of the 50,000 student census dataset, feature schemas, missingness audit, sample records, and comprehensive descriptive statistics.</p>
+    </div>
 
-   <h1>Placement Dataset</h1>
+    <!-- Telemetry Cards -->
+    <div class="kpi-stat-grid">
+        <div class="kpi-stat-card">
+            <div class="kpi-stat-header">
+                <span class="kpi-label">Total Student Profiles</span>
+                <span class="kpi-icon">📊</span>
+            </div>
+            <div class="kpi-stat-val">{{ info.rows | default('--') }}</div>
+            <div class="kpi-stat-footer">
+                <span>Complete observation rows</span>
+            </div>
+        </div>
 
+        <div class="kpi-stat-card">
+            <div class="kpi-stat-header">
+                <span class="kpi-label">Feature Columns</span>
+                <span class="kpi-icon" style="background: #eff6ff; color: #2563eb;">🏷️</span>
+            </div>
+            <div class="kpi-stat-val" style="color: #2563eb;">{{ info.cols | default('--') }}</div>
+            <div class="kpi-stat-footer">
+                <span>Academic, skill &amp; demographic features</span>
+            </div>
+        </div>
 
-   <div class="cards">
+        <div class="kpi-stat-card">
+            <div class="kpi-stat-header">
+                <span class="kpi-label">Missing Values</span>
+                <span class="kpi-icon" style="background: #ecfdf5; color: #059669;">🛡️</span>
+            </div>
+            <div class="kpi-stat-val" style="color: #059669;">{{ info.total_missing | default('0') }}</div>
+            <div class="kpi-stat-footer">
+                <span style="color: #059669; font-weight: 600;">✓ Fully Clean &amp; Imputed</span>
+            </div>
+        </div>
 
+        <div class="kpi-stat-card">
+            <div class="kpi-stat-header">
+                <span class="kpi-label">Duplicate Records</span>
+                <span class="kpi-icon" style="background: #fdf4ff; color: #c026d3;">🔄</span>
+            </div>
+            <div class="kpi-stat-val" style="color: #c026d3;">{{ info.duplicates | default('0') }}</div>
+            <div class="kpi-stat-footer">
+                <span>Unique student identifiers verified</span>
+            </div>
+        </div>
+    </div>
 
-       <div class="card">
-           <h3>Total Students</h3>
-           <p>Dataset records will appear here.</p>
-       </div>
+    <!-- Feature Schema & Column Data Types -->
+    <div class="step-card">
+        <div class="step-card-header">
+            <div class="step-title-wrap">
+                <span class="step-number" style="background: #eff6ff; color: #2563eb;">1</span>
+                <div>
+                    <h2>Feature Schema &amp; Data Types</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Complete inventory of dataset fields, inferenced types, and null indicators.</p>
+                </div>
+            </div>
+            <span class="step-badge" style="background: #eff6ff; color: #2563eb;">{{ info.columns | length }} Attributes</span>
+        </div>
 
+        <div class="table-wrap" style="max-height: 380px; overflow-y: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px; text-align: center;">#</th>
+                        <th style="min-width: 220px;">Feature Name</th>
+                        <th style="width: 140px; text-align: center;">Data Type</th>
+                        <th style="width: 120px; text-align: right;">Missing Count</th>
+                        <th style="width: 140px; text-align: center;">Data Integrity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for col in info.columns %}
+                    <tr>
+                        <td style="text-align: center; color: #94a3b8;">{{ loop.index }}</td>
+                        <td><strong>{{ col }}</strong></td>
+                        <td style="text-align: center;">
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #f1f5f9; padding: 2px 8px; border-radius: 4px; color: #334155;">{{ info.dtypes[col] }}</span>
+                        </td>
+                        <td style="text-align: right; font-family: 'JetBrains Mono', monospace;">
+                            {{ info.missing.get(col, 0) }}
+                        </td>
+                        <td style="text-align: center;">
+                            {% if info.missing.get(col, 0) == 0 %}
+                            <span style="color: #059669; font-size: 11px; font-weight: 700; background: #ecfdf5; padding: 2px 8px; border-radius: 4px;">✓ Validated</span>
+                            {% else %}
+                            <span style="color: #d97706; font-size: 11px; font-weight: 700; background: #fffbeb; padding: 2px 8px; border-radius: 4px;">Imputed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-       <div class="card">
-           <h3>Total Features</h3>
-           <p>Number of columns will appear here.</p>
-       </div>
+    <!-- First 10 Records Preview -->
+    <div class="step-card">
+        <div class="step-card-header">
+            <div class="step-title-wrap">
+                <span class="step-number" style="background: #ecfdf5; color: #059669;">2</span>
+                <div>
+                    <h2>Data Snapshot (First 10 Records)</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Horizontal scrollable preview of raw records prior to vector encoding.</p>
+                </div>
+            </div>
+            <span class="step-badge" style="background: #ecfdf5; color: #059669;">Head Sample</span>
+        </div>
+        <div class="table-wrap">
+            {{ info.head | safe }}
+        </div>
+    </div>
 
-
-       <div class="card">
-           <h3>Missing Values</h3>
-           <p>Missing-value count will appear here.</p>
-       </div>
-
-
-       <div class="card">
-           <h3>Duplicate Records</h3>
-           <p>Duplicate count will appear here.</p>
-       </div>
-
-
-   </div>
-
-
-   <h2>Dataset Operations</h2>
-
-
-   <button>Upload Dataset</button>
-   <button>View Dataset</button>
-   <button>Dataset Summary</button>
-
+    <!-- Descriptive Statistics -->
+    <div class="step-card">
+        <div class="step-card-header">
+            <div class="step-title-wrap">
+                <span class="step-number" style="background: #fdf4ff; color: #c026d3;">3</span>
+                <div>
+                    <h2>Descriptive Statistics Summary</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Key summary parameters including count, mean, standard deviation, quartiles, and range.</p>
+                </div>
+            </div>
+            <span class="step-badge" style="background: #fdf4ff; color: #c026d3;">Parametric Analysis</span>
+        </div>
+        <div class="table-wrap">
+            {{ info.describe | safe }}
+        </div>
+    </div>
 
 </div>
-
-
-{% endblock %}
+{% endblock %}\n

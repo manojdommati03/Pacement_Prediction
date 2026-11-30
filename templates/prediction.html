@@ -1,79 +1,270 @@
 {% extends "base.html" %}
 
-
-{% block title %}Prediction{% endblock %}
-
+{% block title %}Prediction - Placement Prediction System{% endblock %}
 
 {% block content %}
-
-
 <div class="page">
+    <div class="page-header">
+        <h1>🎯 Student Placement Predictor</h1>
+        <p class="subtitle">Enter student academic background, assessment scores, and practical experience to predict placement likelihood using our machine learning pipeline.</p>
+    </div>
 
+    {% if result %}
+    <div class="prediction-result-card {{ result.status_class }}">
+        <div class="result-header">
+            <span class="result-icon">{{ result.status_icon }}</span>
+            <div class="result-title-box">
+                <h2>{{ result.status_label }}</h2>
+                <p class="result-summary">{{ result.status_msg }}</p>
+            </div>
+        </div>
 
-   <h1>Student Placement Prediction</h1>
+        <div class="probability-section">
+            <div class="prob-meta">
+                <span>Placement Probability</span>
+                <span class="prob-percentage">{{ result.prob_placed }}%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill {{ result.status_class }}" style="width: {{ result.prob_placed }}%;"></div>
+            </div>
+            <div class="prob-breakdown">
+                <span>🟢 Placed Likelihood: <strong>{{ result.prob_placed }}%</strong></span>
+                <span>🔴 Non-Placement Risk: <strong>{{ result.prob_not_placed }}%</strong></span>
+            </div>
+        </div>
 
+        <div class="recommendations-box">
+            <h3>📌 Personalized Insights &amp; Improvement Roadmap</h3>
+            <ul>
+                {% for rec in result.recommendations %}
+                <li>{{ rec }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
 
-   <form>
+    <div class="prediction-container">
+        <div class="quick-fill-bar">
+            <span><strong>Quick Test Profiles:</strong></span>
+            <button type="button" class="btn-sm" onclick="loadProfile('strong')">🌟 Strong Candidate</button>
+            <button type="button" class="btn-sm" onclick="loadProfile('average')">⚖️ Average Candidate</button>
+            <button type="button" class="btn-sm" onclick="loadProfile('at_risk')">⚠️ At-Risk Candidate</button>
+        </div>
 
+        <form method="POST" action="{{ url_for('prediction') }}" id="predictionForm" class="prediction-form-grid">
 
-       <label>Student ID</label>
-       <input type="text" placeholder="Enter Student ID">
+            <!-- Section 1: Academic Credentials -->
+            <div class="form-section-card">
+                <h3>🎓 Academic Credentials</h3>
 
+                <div class="form-group">
+                    <label for="stream">Stream / Branch</label>
+                    <select name="stream" id="stream" required>
+                        <option value="CS" {% if form.stream == 'CS' %}selected{% endif %}>Computer Science (CS)</option>
+                        <option value="IT" {% if form.stream == 'IT' %}selected{% endif %}>Information Technology (IT)</option>
+                        <option value="ECE" {% if form.stream == 'ECE' %}selected{% endif %}>Electronics &amp; Communication (ECE)</option>
+                        <option value="EE" {% if form.stream == 'EE' %}selected{% endif %}>Electrical Engineering (EE)</option>
+                        <option value="Mechanical" {% if form.stream == 'Mechanical' %}selected{% endif %}>Mechanical Engineering</option>
+                        <option value="Civil" {% if form.stream == 'Civil' %}selected{% endif %}>Civil Engineering</option>
+                    </select>
+                </div>
 
-       <label>Department</label>
-       <select>
-           <option>CSE</option>
-           <option>ECE</option>
-           <option>EEE</option>
-           <option>Mechanical</option>
-           <option>Civil</option>
-       </select>
+                <div class="form-group">
+                    <label for="specialisation">Specialisation</label>
+                    <select name="specialisation" id="specialisation" required>
+                        <option value="DataScience" {% if form.specialisation == 'DataScience' %}selected{% endif %}>Data Science</option>
+                        <option value="AI" {% if form.specialisation == 'AI' %}selected{% endif %}>Artificial Intelligence (AI)</option>
+                        <option value="Networking" {% if form.specialisation == 'Networking' %}selected{% endif %}>Networking &amp; Systems</option>
+                        <option value="Embedded" {% if form.specialisation == 'Embedded' %}selected{% endif %}>Embedded Systems</option>
+                    </select>
+                </div>
 
+                <div class="form-group">
+                    <label for="cgpa">Overall CGPA (0.0 - 10.0)</label>
+                    <input type="number" name="cgpa" id="cgpa" step="0.01" min="0" max="10" value="{{ form.cgpa }}" required>
+                </div>
 
-       <label>CGPA</label>
-       <input type="number" step="0.01" placeholder="Enter CGPA">
+                <div class="form-group">
+                    <label for="history_of_backlogs">History of Backlogs</label>
+                    <select name="history_of_backlogs" id="history_of_backlogs" required>
+                        <option value="No" {% if form.history_of_backlogs == 'No' %}selected{% endif %}>No (Clear Record)</option>
+                        <option value="Yes" {% if form.history_of_backlogs == 'Yes' %}selected{% endif %}>Yes (Has / Had Backlogs)</option>
+                    </select>
+                </div>
 
+                <div class="form-group">
+                    <label for="attendance">Attendance Percentage (%)</label>
+                    <input type="number" name="attendance" id="attendance" step="0.1" min="0" max="100" value="{{ form.attendance }}" required>
+                </div>
+            </div>
 
-       <label>10th Percentage</label>
-       <input type="number" placeholder="Enter 10th percentage">
+            <!-- Section 2: Technical & Assessments -->
+            <div class="form-section-card">
+                <h3>💻 Technical &amp; Assessments</h3>
 
+                <div class="form-group">
+                    <label for="coding_score">Coding Test Score (0 - 100)</label>
+                    <input type="number" name="coding_score" id="coding_score" step="1" min="0" max="100" value="{{ form.coding_score }}" required>
+                </div>
 
-       <label>12th Percentage</label>
-       <input type="number" placeholder="Enter 12th percentage">
+                <div class="form-group">
+                    <label for="aptitude_score">Aptitude Test Score (0 - 100)</label>
+                    <input type="number" name="aptitude_score" id="aptitude_score" step="1" min="0" max="100" value="{{ form.aptitude_score }}" required>
+                </div>
 
+                <div class="form-group">
+                    <label for="mock_interview">Mock Interview Score (0 - 100)</label>
+                    <input type="number" name="mock_interview" id="mock_interview" step="1" min="0" max="100" value="{{ form.mock_interview }}" required>
+                </div>
 
-       <label>Backlogs</label>
-       <input type="number" placeholder="Number of backlogs">
+                <div class="form-group">
+                    <label for="soft_skills">Soft Skills Rating (1.0 - 5.0)</label>
+                    <input type="number" name="soft_skills" id="soft_skills" step="0.1" min="1" max="5" value="{{ form.soft_skills }}" required>
+                </div>
+            </div>
 
+            <!-- Section 3: Projects & Practical Experience -->
+            <div class="form-section-card">
+                <h3>🚀 Projects &amp; Experience</h3>
 
-       <label>Internship</label>
-       <select>
-           <option>Yes</option>
-           <option>No</option>
-       </select>
+                <div class="form-group">
+                    <label for="internships">Internships Completed</label>
+                    <input type="number" name="internships" id="internships" min="0" max="10" value="{{ form.internships }}" required>
+                </div>
 
+                <div class="form-group">
+                    <label for="projects">Major / Academic Projects</label>
+                    <input type="number" name="projects" id="projects" min="0" max="20" value="{{ form.projects }}" required>
+                </div>
 
-       <label>Number of Projects</label>
-       <input type="number" placeholder="Enter number of projects">
+                <div class="form-group">
+                    <label for="certifications">Technical Certifications</label>
+                    <input type="number" name="certifications" id="certifications" min="0" max="20" value="{{ form.certifications }}" required>
+                </div>
 
+                <div class="form-group">
+                    <label for="workshops">Workshops Attended</label>
+                    <input type="number" name="workshops" id="workshops" min="0" max="20" value="{{ form.workshops }}" required>
+                </div>
 
-       <label>Aptitude Score</label>
-       <input type="number" placeholder="Enter aptitude score">
+                <div class="form-group">
+                    <label for="publications">Research Publications</label>
+                    <input type="number" name="publications" id="publications" min="0" max="10" value="{{ form.publications }}" required>
+                </div>
 
+                <div class="form-group">
+                    <label for="extracurricular">Extra-Curricular Activities</label>
+                    <select name="extracurricular" id="extracurricular" required>
+                        <option value="1" {% if form.extracurricular == 1 %}selected{% endif %}>Yes (Active)</option>
+                        <option value="0" {% if form.extracurricular == 0 %}selected{% endif %}>No</option>
+                    </select>
+                </div>
+            </div>
 
-       <label>Communication Score</label>
-       <input type="number" placeholder="Enter communication score">
+            <!-- Section 4: Institution & Background -->
+            <div class="form-section-card">
+                <h3>🏛️ Institution &amp; Background</h3>
 
+                <div class="form-group">
+                    <label for="college_tier">College Tier</label>
+                    <select name="college_tier" id="college_tier" required>
+                        <option value="Tier1" {% if form.college_tier == 'Tier1' %}selected{% endif %}>Tier 1 (Top Institutions)</option>
+                        <option value="Tier2" {% if form.college_tier == 'Tier2' %}selected{% endif %}>Tier 2 (State / Accredited)</option>
+                        <option value="Tier3" {% if form.college_tier == 'Tier3' %}selected{% endif %}>Tier 3 (Affiliated)</option>
+                    </select>
+                </div>
 
-       <button type="button">
-           Predict Placement
-       </button>
+                <div class="form-group">
+                    <label for="city">City Location</label>
+                    <select name="city" id="city" required>
+                        <option value="Mumbai" {% if form.city == 'Mumbai' %}selected{% endif %}>Mumbai</option>
+                        <option value="Ahmedabad" {% if form.city == 'Ahmedabad' %}selected{% endif %}>Ahmedabad</option>
+                        <option value="Pune" {% if form.city == 'Pune' %}selected{% endif %}>Pune</option>
+                        <option value="Hyderabad" {% if form.city == 'Hyderabad' %}selected{% endif %}>Hyderabad</option>
+                        <option value="Kolkata" {% if form.city == 'Kolkata' %}selected{% endif %}>Kolkata</option>
+                        <option value="Jaipur" {% if form.city == 'Jaipur' %}selected{% endif %}>Jaipur</option>
+                    </select>
+                </div>
 
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select name="gender" id="gender" required>
+                        <option value="Male" {% if form.gender == 'Male' %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if form.gender == 'Female' %}selected{% endif %}>Female</option>
+                    </select>
+                </div>
 
-   </form>
+                <div class="form-group">
+                    <label for="hostel">Hostel Resident</label>
+                    <select name="hostel" id="hostel" required>
+                        <option value="No" {% if form.hostel == 'No' %}selected{% endif %}>No (Day Scholar)</option>
+                        <option value="Yes" {% if form.hostel == 'Yes' %}selected{% endif %}>Yes (Hostel)</option>
+                    </select>
+                </div>
+            </div>
 
-
+            <div class="form-submit-row">
+                <button type="submit" class="btn btn-predict">🔮 Run Placement Prediction</button>
+            </div>
+        </form>
+    </div>
 </div>
 
-
+<script>
+function loadProfile(type) {
+    if (type === 'strong') {
+        document.getElementById('stream').value = 'CS';
+        document.getElementById('specialisation').value = 'AI';
+        document.getElementById('cgpa').value = '8.8';
+        document.getElementById('history_of_backlogs').value = 'No';
+        document.getElementById('attendance').value = '90';
+        document.getElementById('coding_score').value = '88';
+        document.getElementById('aptitude_score').value = '85';
+        document.getElementById('mock_interview').value = '85';
+        document.getElementById('soft_skills').value = '4.5';
+        document.getElementById('internships').value = '2';
+        document.getElementById('projects').value = '4';
+        document.getElementById('certifications').value = '3';
+        document.getElementById('workshops').value = '3';
+        document.getElementById('publications').value = '1';
+        document.getElementById('extracurricular').value = '1';
+        document.getElementById('college_tier').value = 'Tier1';
+    } else if (type === 'average') {
+        document.getElementById('stream').value = 'CS';
+        document.getElementById('specialisation').value = 'DataScience';
+        document.getElementById('cgpa').value = '7.4';
+        document.getElementById('history_of_backlogs').value = 'No';
+        document.getElementById('attendance').value = '80';
+        document.getElementById('coding_score').value = '68';
+        document.getElementById('aptitude_score').value = '65';
+        document.getElementById('mock_interview').value = '70';
+        document.getElementById('soft_skills').value = '3.5';
+        document.getElementById('internships').value = '1';
+        document.getElementById('projects').value = '2';
+        document.getElementById('certifications').value = '1';
+        document.getElementById('workshops').value = '1';
+        document.getElementById('publications').value = '0';
+        document.getElementById('extracurricular').value = '1';
+        document.getElementById('college_tier').value = 'Tier2';
+    } else if (type === 'at_risk') {
+        document.getElementById('stream').value = 'Civil';
+        document.getElementById('specialisation').value = 'Networking';
+        document.getElementById('cgpa').value = '5.6';
+        document.getElementById('history_of_backlogs').value = 'Yes';
+        document.getElementById('attendance').value = '62';
+        document.getElementById('coding_score').value = '35';
+        document.getElementById('aptitude_score').value = '40';
+        document.getElementById('mock_interview').value = '45';
+        document.getElementById('soft_skills').value = '2.0';
+        document.getElementById('internships').value = '0';
+        document.getElementById('projects').value = '0';
+        document.getElementById('certifications').value = '0';
+        document.getElementById('workshops').value = '0';
+        document.getElementById('publications').value = '0';
+        document.getElementById('extracurricular').value = '0';
+        document.getElementById('college_tier').value = 'Tier3';
+    }
+}
+</script>
 {% endblock %}

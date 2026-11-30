@@ -1,73 +1,89 @@
 {% extends "base.html" %}
 
-
-{% block title %}Preprocessing{% endblock %}
-
+{% block title %}Data Preprocessing Pipeline{% endblock %}
 
 {% block content %}
-
-
 <div class="page">
 
+    <div class="page-title-banner">
+        <h1>🔧 Data Preprocessing Pipeline</h1>
+        <p class="subtitle">Complete transformation lifecycle from raw university records to model-ready feature tensors.</p>
+    </div>
 
-   <h1>Data Preprocessing</h1>
+    <!-- Visual Interactive Workflow Stepper -->
+    <div class="workflow-card">
+        <h2>Preprocessing Workflow Stages</h2>
+        <div class="flow">
+            <span class="flow-step"><b>1</b> Raw Data</span>
+            <span class="flow-arrow">➔</span>
+            <span class="flow-step"><b>2</b> Missing Values</span>
+            <span class="flow-arrow">➔</span>
+            <span class="flow-step"><b>3</b> Encoders</span>
+            <span class="flow-arrow">➔</span>
+            <span class="flow-step"><b>4</b> Normalization</span>
+            <span class="flow-arrow">➔</span>
+            <span class="flow-step flow-active"><b>5</b> Final Dataset</span>
+        </div>
+    </div>
 
+    <!-- Steps Container -->
+    <div class="steps-container">
+        {% for step in steps %}
+        <div class="model-section step-card">
+            
+            <!-- Step Header -->
+            <div class="step-card-header">
+                <div class="step-title-wrap">
+                    <span class="step-number-badge">Stage {{ loop.index }}</span>
+                    <h2>{{ step.title }}</h2>
+                </div>
+                <span class="file-pill">📄 {{ step.filename }}</span>
+            </div>
 
-   <div class="cards">
+            <!-- Metrics Overview Pills -->
+            <div class="step-metrics">
+                <div class="metric-pill">
+                    <span class="label">Total Records</span>
+                    <span class="val">{{ "{:,}".format(step.rows) if step.rows else step.rows }}</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="label">Total Features</span>
+                    <span class="val">{{ step.cols }}</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="label">Pipeline Status</span>
+                    <span class="val status-ok">✓ Processed</span>
+                </div>
+            </div>
 
+            <!-- Collapsible Feature Columns Accordion (No more raw dumped text matter) -->
+            <details class="column-accordion">
+                <summary class="column-summary">
+                    <span class="summary-left">
+                        <span class="summary-icon">🏷️</span>
+                        <span><strong>Feature Columns</strong> ({{ step.cols }} features)</span>
+                    </span>
+                    <span class="summary-hint">Click to inspect column names</span>
+                </summary>
+                <div class="columns-pill-container">
+                    {% for col in step.columns %}
+                    <span class="column-chip">{{ col }}</span>
+                    {% endfor %}
+                </div>
+            </details>
 
-       <div class="card">
-           <h3>Missing Values</h3>
-           <p>
-               Deletion, mean imputation, median imputation,
-               model-based imputation and MissingIndicator.
-           </p>
-       </div>
+            <!-- Table Preview -->
+            <div class="table-preview-header">
+                <h3>📊 Sample Data Preview <small>(First 5 records)</small></h3>
+                <span class="scroll-hint">↔ Scroll table horizontally to inspect all columns</span>
+            </div>
+            <div class="table-wrap">
+                {{ step.head | safe }}
+            </div>
 
-
-       <div class="card">
-           <h3>Data Cleaning</h3>
-           <p>
-               Identify and remove duplicate and inconsistent records.
-           </p>
-       </div>
-
-
-       <div class="card">
-           <h3>Encoding</h3>
-           <p>
-               One-hot, ordinal, target and embedding-based encoding.
-           </p>
-       </div>
-
-
-       <div class="card">
-           <h3>Feature Scaling</h3>
-           <p>
-               Standardization and normalization of numerical features.
-           </p>
-       </div>
-
-
-   </div>
-
-
-   <div class="workflow">
-
-
-       <h2>Preprocessing Workflow</h2>
-
-
-       <p>
-           Raw Dataset → Cleaning → Missing Values →
-           Encoding → Scaling → Processed Dataset
-       </p>
-
-
-   </div>
-
+        </div>
+        {% endfor %}
+    </div>
 
 </div>
-
-
 {% endblock %}

@@ -1,70 +1,116 @@
 {% extends "base.html" %}
 
-
-{% block title %}ML Models{% endblock %}
-
+{% block title %}ML Models & Performance Outputs{% endblock %}
 
 {% block content %}
-
-
 <div class="page">
 
+    <!-- Header Banner -->
+    <div class="page-title-banner">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+                <h1>🤖 Machine Learning Models & Performance</h1>
+                <p class="subtitle">Complete model outputs, metrics tables, confusion matrices, and decision tree graphs across 15 algorithms.</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="file-pill" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd; font-weight: 600;">⚡ {{ total_models | default(15) }} ML Algorithms</span>
+                <span class="file-pill">Modules M2 to M5</span>
+            </div>
+        </div>
+    </div>
 
-   <h1>Machine Learning Models</h1>
+    <!-- Module Filter Navigation Bar -->
+    <div class="workflow-card" style="text-align: left; padding: 16px 20px;">
+        <h2 style="font-size: 15px; margin-bottom: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Filter by Module Category</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button onclick="filterModels('all')" class="flow-step model-filter-btn" style="cursor: pointer; background: #12355b; color: white;">All Models ({{ models_data | length }})</button>
+            <button onclick="filterModels('M2')" class="flow-step model-filter-btn" style="cursor: pointer;">M2: Linear & Regularization</button>
+            <button onclick="filterModels('M3')" class="flow-step model-filter-btn" style="cursor: pointer;">M3: Tree Ensembles</button>
+            <button onclick="filterModels('M4')" class="flow-step model-filter-btn" style="cursor: pointer;">M4: Clustering & Unsupervised</button>
+            <button onclick="filterModels('M5')" class="flow-step model-filter-btn" style="cursor: pointer;">M5: Comprehensive Validation</button>
+        </div>
+    </div>
 
+    <!-- Models List -->
+    <div class="models-container">
+        {% for model in models_data %}
+        <div class="model-section model-card" id="{{ model.id }}" data-module="{{ model.tag }}">
 
-   <table>
+            <!-- Model Card Header -->
+            <div class="step-card-header">
+                <div class="step-title-wrap">
+                    <span class="tag" style="font-size: 13px; padding: 4px 10px;">{{ model.tag }}</span>
+                    <h2>{{ model.name }}</h2>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    {% if model.images %}
+                    <span class="file-pill">{{ model.images | length }} Visualizations</span>
+                    {% endif %}
+                    {% if model.tables %}
+                    <span class="file-pill">{{ model.tables | length }} Metrics Tables</span>
+                    {% endif %}
+                </div>
+            </div>
 
+            <!-- Text Outputs (Equations, Classification Reports) -->
+            {% for txt in model.texts %}
+            <div class="report-box">
+                <h3>📄 {{ txt.title }}</h3>
+                <pre>{{ txt.content }}</pre>
+            </div>
+            {% endfor %}
 
-       <tr>
-           <th>Model</th>
-           <th>Accuracy</th>
-           <th>Precision</th>
-           <th>Recall</th>
-           <th>F1 Score</th>
-       </tr>
+            <!-- Metric Tables -->
+            {% for tbl in model.tables %}
+            <div class="metric-block">
+                <h3>📊 {{ tbl.title }}</h3>
+                <div class="table-wrap">
+                    {{ tbl.html | safe }}
+                </div>
+            </div>
+            {% endfor %}
 
+            <!-- Charts / Images Grid -->
+            {% if model.images %}
+            <div style="margin-top: 24px;">
+                <h3 style="font-size: 16px; color: #12355b; margin-bottom: 12px;">📈 Performance Charts &amp; Visualizations</h3>
+                <div class="image-grid">
+                    {% for img in model.images %}
+                    <div class="image-card">
+                        <img src="/output/{{ img.path }}" alt="{{ img.name }}" loading="lazy">
+                        <p>{{ img.name }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
 
-       <tr>
-           <td>Logistic Regression</td>
-           <td>-</td>
-           <td>-</td>
-           <td>-</td>
-           <td>-</td>
-       </tr>
-
-
-       <tr>
-           <td>Decision Tree</td>
-           <td>-</td>
-           <td>-</td>
-           <td>-</td>
-           <td>-</td>
-       </tr>
-
-
-       <tr>
-           <td>Random Forest</td>
-           <td>-</td>
-           <td>-</td>
-           <td>-</td>
-           <td>-</td>
-       </tr>
-
-
-       <tr>
-           <td>KNN</td>
-           <td>-</td>
-           <td>-</td>
-           <td>-</td>
-           <td>-</td>
-       </tr>
-
-
-   </table>
-
+        </div>
+        {% endfor %}
+    </div>
 
 </div>
 
+<!-- Simple Filter Script -->
+<script>
+function filterModels(tag) {
+    const cards = document.querySelectorAll('.model-card');
+    const buttons = document.querySelectorAll('.model-filter-btn');
 
+    buttons.forEach(btn => {
+        btn.style.background = '#f8fafc';
+        btn.style.color = '#334155';
+    });
+    event.target.style.background = '#12355b';
+    event.target.style.color = 'white';
+
+    cards.forEach(card => {
+        if (tag === 'all' || card.getAttribute('data-module') === tag) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+</script>
 {% endblock %}

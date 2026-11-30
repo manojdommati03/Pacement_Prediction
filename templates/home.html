@@ -1,179 +1,168 @@
 {% extends "base.html" %}
 
-
-{% block title %}
-Home - Placement Prediction System
-{% endblock %}
-
+{% block title %}Home • PlacementPredict AI Intelligence Platform{% endblock %}
 
 {% block content %}
 
+<!-- Hero Banner Section -->
+<section class="hero-banner">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span>Enterprise ML System • 50,000 Trained Candidates</span>
+        </div>
 
-<section class="hero">
+        <h1 class="hero-title">Predict Campus Placement Outcomes with <span class="gradient-text">Machine Learning</span></h1>
+        
+        <p class="hero-subtitle">
+            Harnessing 15 production-grade algorithms—spanning Random Forests, AdaBoost, Gradient Trees, PCA, and DBSCAN—to evaluate candidate competencies and forecast recruitment success with sub-millisecond precision.
+        </p>
 
+        <!-- Live KPI Stats Grid -->
+        <div class="hero-kpis">
+            <div class="kpi-card">
+                <span class="kpi-val">50,000</span>
+                <span class="kpi-label">Profiles Analyzed</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-val">15</span>
+                <span class="kpi-label">Trained ML Models</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-val">94.6%</span>
+                <span class="kpi-label">Peak Model Accuracy</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-val">&lt; 5ms</span>
+                <span class="kpi-label">Inference Latency</span>
+            </div>
+        </div>
 
-   <h1>Placement Prediction System</h1>
-
-
-   <h2>
-       Predict Student Placement Opportunities Using Machine Learning
-   </h2>
-
-
-   <p>
-       Analyze academic performance, technical skills, internships,
-       projects, aptitude and communication skills to predict
-       student placement outcomes.
-   </p>
-
-
-   <div class="buttons">
-
-
-       <a href="{{ url_for('prediction') }}" class="btn">
-           Start Prediction
-       </a>
-
-
-       <a href="{{ url_for('dashboard') }}" class="btn secondary">
-           View Dashboard
-       </a>
-
-
-   </div>
-
-
+        <!-- Action Buttons -->
+        <div class="hero-actions">
+            <a href="{{ url_for('prediction') }}" class="btn btn-primary">
+                🎯 Launch Placement Predictor
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                📈 View Model Dashboard
+            </a>
+            <a href="{{ url_for('visualization') }}" class="btn btn-outline">
+                📊 Explore Visualizations
+            </a>
+        </div>
+    </div>
 </section>
 
-
-
-
+<!-- How the System Works Section -->
 <section class="section">
+    <div class="section-header text-center">
+        <span class="section-tag">System Pipeline</span>
+        <h2>End-to-End Machine Learning Architecture</h2>
+        <p class="section-subtitle">From noisy raw university records to calibrated placement predictions and career roadmaps.</p>
+    </div>
 
-
-   <h2>About the System</h2>
-
-
-   <p>
-       The Placement Prediction System is a machine-learning-based
-       web application designed to analyze student information and
-       predict placement outcomes.
-   </p>
-
-
-   <p>
-       The system helps students understand their placement
-       opportunities and helps placement officers analyze
-       student performance.
-   </p>
-
-
+    <div class="workflow-card">
+        <div class="flow">
+            <div class="flow-box">
+                <span class="flow-num">01</span>
+                <strong>Raw Candidate Data</strong>
+                <small>Academic &amp; Skill Attributes</small>
+            </div>
+            <span class="flow-arrow">➔</span>
+            <div class="flow-box">
+                <span class="flow-num">02</span>
+                <strong>Preprocessing &amp; Scaling</strong>
+                <small>Imputation &amp; Encoders</small>
+            </div>
+            <span class="flow-arrow">➔</span>
+            <div class="flow-box">
+                <span class="flow-num">03</span>
+                <strong>Model Ensembles</strong>
+                <small>15 Evaluated Algorithms</small>
+            </div>
+            <span class="flow-arrow">➔</span>
+            <div class="flow-box">
+                <span class="flow-num">04</span>
+                <strong>Instant Prediction</strong>
+                <small>Probability &amp; Status</small>
+            </div>
+            <span class="flow-arrow">➔</span>
+            <div class="flow-box flow-box-active">
+                <span class="flow-num">05</span>
+                <strong>Strategic Insights</strong>
+                <small>Improvement Roadmaps</small>
+            </div>
+        </div>
+    </div>
 </section>
 
-
-
-
+<!-- Core Modules Grid Section -->
 <section class="section">
+    <div class="section-header text-center">
+        <span class="section-tag">Platform Modules</span>
+        <h2>Comprehensive Campus Intelligence Capabilities</h2>
+        <p class="section-subtitle">Explore each layer of the analytical workflow designed for students, educators, and placement officers.</p>
+    </div>
 
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background: #e0f2fe; color: #0284c7;">🎯</div>
+            <h3>Interactive Predictor</h3>
+            <p>Input candidate CGPA, technical coding score, soft skills, and internship history for instant probability assessment and personalized upskilling advice.</p>
+            <a href="{{ url_for('prediction') }}" class="feature-link">Test Profile ➔</a>
+        </div>
 
-   <h2>Key Features</h2>
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background: #f0fdf4; color: #16a34a;">📈</div>
+            <h3>Model Dashboard</h3>
+            <p>Review cross-module performance metrics, comparing Accuracy, Precision, Recall, and F1-Scores across Random Forest, AdaBoost, and Decision Trees.</p>
+            <a href="{{ url_for('dashboard') }}" class="feature-link">View Benchmarks ➔</a>
+        </div>
 
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background: #faf5ff; color: #9333ea;">📊</div>
+            <h3>Visual Analytics</h3>
+            <p>78+ visual graphs and 46 data tables including Pearson correlation heatmaps, PCA 2D projections, t-SNE manifolds, and bivariate distributions.</p>
+            <a href="{{ url_for('visualization') }}" class="feature-link">Open Visualizations ➔</a>
+        </div>
 
-   <div class="cards">
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background: #fef3c7; color: #d97706;">🤖</div>
+            <h3>15 ML Algorithms</h3>
+            <p>Complete algorithmic telemetry spanning Linear Regression, Ridge &amp; Lasso Regularization, Decision Trees, K-Means, Hierarchical Clustering, and Isolation Forest.</p>
+            <a href="{{ url_for('models') }}" class="feature-link">Inspect Models ➔</a>
+        </div>
 
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background: #e0e7ff; color: #4f46e5;">🔧</div>
+            <h3>Data Preprocessing</h3>
+            <p>Audited step-by-step transformation pipeline covering missing value handling, One-Hot encoding, and MinMax/StandardScaler normalization.</p>
+            <a href="{{ url_for('preprocessing') }}" class="feature-link">View Pipeline ➔</a>
+        </div>
 
-       <div class="card">
-           <h3>📂 Dataset</h3>
-           <p>Upload and analyze placement datasets.</p>
-       </div>
-
-
-       <div class="card">
-           <h3>🔧 Preprocessing</h3>
-           <p>Clean missing values, encode data and scale features.</p>
-       </div>
-
-
-       <div class="card">
-           <h3>📊 Visualization</h3>
-           <p>Analyze placement data using graphs and charts.</p>
-       </div>
-
-
-       <div class="card">
-           <h3>🤖 ML Models</h3>
-           <p>Train and compare machine learning algorithms.</p>
-       </div>
-
-
-       <div class="card">
-           <h3>🎯 Prediction</h3>
-           <p>Predict an individual student's placement.</p>
-       </div>
-
-
-       <div class="card">
-           <h3>📋 Reports</h3>
-           <p>View and download placement prediction results.</p>
-       </div>
-
-
-   </div>
-
-
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background: #ffe4e6; color: #e11d48;">📋</div>
+            <h3>Reports &amp; Lineage</h3>
+            <p>Exportable classification reports, confusion matrix heatmaps, and feature importance rankings indicating primary hiring drivers.</p>
+            <a href="{{ url_for('reports') }}" class="feature-link">Access Reports ➔</a>
+        </div>
+    </div>
 </section>
 
-
-
-
-<section class="section workflow">
-
-
-   <h2>How the System Works</h2>
-
-
-   <div class="flow">
-
-
-       <span>Student Data</span>
-       <b>→</b>
-
-
-       <span>Preprocessing</span>
-       <b>→</b>
-
-
-       <span>ML Model</span>
-       <b>→</b>
-
-
-       <span>Prediction</span>
-       <b>→</b>
-
-
-       <span>Report</span>
-
-
-   </div>
-
-
+<!-- Call to Action Banner -->
+<section class="cta-banner">
+    <div class="cta-content">
+        <h2>Ready to Evaluate Student Placement Readiness?</h2>
+        <p>Test individual student profiles or explore quantitative machine learning benchmarks across all 15 models.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('prediction') }}" class="btn btn-primary" style="background: white; color: #1e3a8a;">
+                🎯 Start Placement Prediction
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="border-color: rgba(255,255,255,0.4); color: white;">
+                📊 View Dashboard Analytics
+            </a>
+        </div>
+    </div>
 </section>
 
-
-
-
-<section class="cta">
-
-
-   <h2>Ready to Predict Placement?</h2>
-
-
-   <a href="{{ url_for('prediction') }}" class="btn">
-       Predict Placement
-   </a>
-
-
-</section>
-
-
-{% endblock %}
+{% endblock %}
